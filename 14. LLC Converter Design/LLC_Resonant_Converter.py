@@ -120,7 +120,7 @@ def run_simulation(Lr, Cr, Lm, fin, sim_number, result_dict, lock):
     range_idx = range(0, len(time)-1, 1)
     for idx in range_idx:
         vout_sum += (time[idx+1] - time[idx]) * (vout_res[idx+1] + vout_res[idx]) / 2
-    vout_average = 1 / (t2 - t1) * vout_sum * 1 / VIN_RATED
+    vout_average = 1 / (t2 - t1) * vout_sum * 1 / (N * VIN_RATED)
     if log: print ("\n{0}> vout_average={1:.3f}".format(sim_number, vout_average))
 
     result_dict[sim_number] = [fin, vout_average]
