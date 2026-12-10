@@ -133,7 +133,7 @@ vout_sum = 0
 range_idx = range(0, len(time)-1, 1)
 for idx in range_idx:
     vout_sum += (time[idx+1] - time[idx]) * (vout_res[idx+1] + vout_res[idx]) / 2
-vout_average = 1 / (t2 - t1) * vout_sum * 1 / VIN_RATED
+vout_average = 1 / (t2 - t1) * vout_sum * 1 / (N * VIN_RATED)
 if log: print ("\n{0}> vout_average={1:.3f}".format(sim_number, vout_average))
 result_dict[sim_number] = [fin, vout_average]
 ```
@@ -185,13 +185,13 @@ In the next step, from the above curves, there is a need to plot Peak_gain vs Qe
 
 ![LLC_peak_curve-1](fig/LLC_peak_curve-1.png)
 
-Now, suppose the nominal load Qe = 0.35 is chosen and the peak gain requirement for the converter specification is 1.25.
+Now, suppose the nominal load Qe = 0.4 is chosen and the peak gain requirement for the converter specification is 1.9.
 
-1. Hence, to calculate the final design values, slightly above than the calculated peak gain value can be considered and the point (0.35, 1.3) can be located in the above curve. The corresponding Ln value can be chosen and if the curve is not present at the located point, interpolation can also be done. It can also be redrawn to avoid the interpolation by tuning the parameter range in the script.
-2. In this case, value for the located point can be considered as Ln=7.
+1. Hence, to calculate the final design values, slightly above than the calculated peak gain value can be considered and the point (0.4, 1.9) can be located in the above curve. The corresponding Ln value can be chosen and if the curve is not present at the located point, interpolation can also be done. It can also be redrawn to avoid the interpolation by tuning the parameter range in the script.
+2. In this case, value for the located point can be considered as Ln=3.
 3. Then, for this Ln value, the plotted curves can again be analysed and frequency ranges can be extracted.
 
-    * To get the minimum frequency of operation, the intersection point between maximum gain and the curve for Qe = 0.35 can be considered and the corresponding fn_min can finally be selected.
+    * To get the minimum frequency of operation, the intersection point between maximum gain and the curve for Qe = 0.4 can be considered and the corresponding fn_min can finally be selected.
     * Similarly, for maximum frequency of operation, the intersection point between minimum gain and the curve for Qe = 0.1 can be considered and the corresponding fn_max can be finalised.
 
 4. Hence, all the resonant tank values can be calculated and the frequecny of operation for the converter can be finalised.
